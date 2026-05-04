@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Title</title>
+    <!-- Required meta tags -->
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+
+    <!-- Bootstrap CSS -->
+    <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.3.1/css/bootstrap.min.css"
+          integrity="sha384-ggOyR0iXCbMQv3Xipma34MD+dH/1fQ784/j6cY/iJTQUOhcWr7x9JvoRxT2MZw1T" crossorigin="anonymous">
+</head>
+<body>
+
+<form method="get" th:action="@{/}">
+    <div class="form-inline mb-3">
+        <input type="text" name="search" th:value="${search}" class="form-control mr-2" placeholder="Search...">
+        <select name="rarityId" class="form-control mr-2">
+            <option value="">-- All Rarities --</option>
+            <option th:each="r : ${rarities}" th:value="${r.id}" th:text="${r.name}" th:selected="${r.id == rarityId}"></option>
+        </select>
+        <input type="hidden" name="page" value="0">
+        <button type="submit" class="btn btn-primary">Submit</button>
+    </div>
+</form>
+<a name="" id="" class="btn btn-primary" th:href="@{/create}" role="button">+ thêm mới</a>
+<table class="table table-striped table-inverse ">
+    <thead class="thead-inverse">
+    <tr>
+        <th>ItemName</th>
+        <th>GameTitle</th>
+        <th>MarketPrice</th>
+        <th>dropDate</th>
+        <th>ItemImage</th>
+        <th>Rarity</th>
+        <th>isTradeable</th>
+        <th colspan="2">Action</th>
+    </tr>
+    </thead>
+    <tbody>
+    <tr th:each="g : ${gameItems}">
+        <td scope="row" th:text="${g.itemName}"></td>
+        <td th:text="${g.gameTitle}"></td>
+        <td th:text="${g.marketPrice}"></td>
+        <td th:text="${#temporals.format(g.dropDate, 'dd/MM/yyyy')}"></td>
+        <td>
+            <img th:if="${g.itemImage != null and !g.itemImage.isEmpty()}" th:src="${g.itemImage}" width="100" height="100" alt="Book cover">
+            <span th:unless="${g.itemImage != null and !g.itemImage.isEmpty()}">No image</span>
+        </td>
+        <td th:text="${g.rarity?.name != null ? g.rarity.name : 'Chua Phan Loai'}"></td>
+        <td th:text="${g.tradeable}"></td>
+        <td><a name="" id="" class="btn btn-warning" th:href="@{/edit/{id}(id=${g.id})}" role="button">Edit</a></td>
+        <td><a name="" id="" class="btn btn-danger" th:href="@{/delete/{id}(id=${g.id})}" 
+               onclick="return confirm('Ban co chac chan muon xoa khong?')" role="button">Delete</a></td>
+
+    </tr>
+
+    </tbody>
+</table>
+
+<nav>
+    <ul class="pagination pagination-lg">
+
+        <!-- Prev -->
+        <li class="page-item"
+            th:classappend="${page == 0} ? 'disabled'">
+            <a class="page-link"
+               th:href="@{/(page=${page - 1}, search=${search}, rarityId=${rarityId})}">
+                &laquo;
+            </a>
+        </li>
+
+        <!-- Page numbers -->
+        <li class="page-item"
+            th:each="n : ${#numbers.sequence(0, totalPages - 1)}"
+            th:classappend="${n == page ? 'active' : ''}">
+
+            <a class="page-link"
+               th:href="@{/(page=${n}, search=${search}, rarityId=${rarityId})}"
+               th:text="${n + 1}">
+            </a>
+        </li>
+
+        <!-- Next -->
+        <li class="page-item"
+            th:classappend="${page == totalPages - 1} ? 'disabled'">
+            <a class="page-link"
+               th:href="@{/(page=${page + 1}, search=${search}, rarityId=${rarityId})}">
+                &raquo;
+            </a>
+        </li>
+
+    </ul>
+</nav>
+<!-- Optional JavaScript -->
+<!-- jQuery first, then Popper.js, then Bootstrap JS -->
+<script src="https://code.jquery.com/jquery-3.3.1.slim.min.js"
+        integrity="sha384-q8i/X+965DzO0rT7abK41JStQIAqVgRVzpbzo5smXKp4YfRvH+8abtTE1Pi6jizo"
+        crossorigin="anonymous"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/popper.js/1.14.7/umd/popper.min.js"
+        integrity="sha384-UO2eT0CpHqdSJQ6hJty5KVphtPhzWj9WO1clHTMGa3JDZwrnQq4sF86dIHNDz0W1"
+        crossorigin="anonymous"></script>
+<script src="https://stackpath.bootstrapcdn.com/bootstrap/4.3.1/js/bootstrap.min.js"
+        integrity="sha384-JjSmVgyd0p3pXB1rRibZUAYoIIy6OrQ6VrjIEaFf/nJGzIxFDsf4x0xIM+B07jRM"
+        crossorigin="anonymous"></script>
+</body>
+</html>
